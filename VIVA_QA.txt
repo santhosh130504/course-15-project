@@ -1,0 +1,585 @@
+===============================================================================
+                    TO-DO TRACKER PROJECT - VIVA Q&A
+===============================================================================
+
+SECTION 1: PROJECT OVERVIEW
+===============================================================================
+
+Q1: What is your project about?
+A: This is a To-Do Tracker application that helps users manage their daily
+   tasks efficiently. Users can create, organize, and track tasks with
+   features like categories, tags, subtasks, and multiple view options
+   including a Kanban-style sticky wall, calendar views, and task lists.
+
+Q2: What problem does this project solve?
+A: It solves the problem of task management and organization. Users often
+   struggle to keep track of multiple tasks, deadlines, and priorities.
+   This application provides a centralized platform to manage all tasks
+   with features like categorization, tagging, and different visualization
+   options to suit different work styles.
+
+Q3: Who is the target audience for this application?
+A: The target audience includes students, professionals, and anyone who
+   needs to manage their daily tasks and deadlines. It is particularly
+   useful for people who prefer visual organization methods like Kanban
+   boards or calendar views.
+
+Q4: What makes your project unique?
+A: The project offers multiple viewing options (Sticky Wall, Calendar,
+   Today, Upcoming) in one application. It combines the flexibility of
+   Kanban boards with traditional task lists and calendar views. The
+   microservices architecture makes it scalable and maintainable.
+
+
+SECTION 2: TECHNOLOGY STACK
+===============================================================================
+
+Q5: What technologies did you use for the backend?
+A: Backend technologies include:
+   - Java 17
+   - Spring Boot 3.2.0 for REST API development
+   - Spring Data JPA for database operations
+   - Spring Security with JWT for authentication
+   - MySQL 8 for database
+   - Maven for build management
+
+Q6: What technologies did you use for the frontend?
+A: Frontend technologies include:
+   - React 18 for UI development
+   - React Router for navigation
+   - Axios for HTTP requests
+   - CSS3 for styling
+   - Context API for state management
+
+Q7: Why did you choose microservices architecture?
+A: I chose microservices to:
+   - Separate concerns (user management vs task management)
+   - Allow independent scaling of services
+   - Make the codebase more maintainable
+   - Enable independent deployment of services
+   - Follow industry best practices
+
+Q8: Why did you choose Spring Boot?
+A: Spring Boot provides:
+   - Rapid application development
+   - Built-in dependency injection
+   - Easy integration with databases
+   - Comprehensive security features
+   - Large community support and documentation
+
+Q9: Why MySQL instead of NoSQL?
+A: MySQL is suitable because:
+   - Task data has clear relationships (users, tasks, categories)
+   - ACID properties ensure data consistency
+   - Complex queries for filtering and joining are easier
+   - Data integrity is important for task management
+
+
+SECTION 3: ARCHITECTURE AND DESIGN
+===============================================================================
+
+Q10: Explain the architecture of your application.
+A: The application follows a three-tier microservices architecture:
+    - Frontend: React application running on port 3000
+    - Backend: Two microservices
+      * User Service (port 8082): Handles authentication and user management
+      * Task Service (port 8081): Manages tasks, categories, tags, subtasks
+    - Database: MySQL with separate databases (userdb and taskdb)
+
+Q11: What design patterns did you use?
+A: Key design patterns include:
+    - MVC (Model-View-Controller) in Spring Boot
+    - Repository Pattern for data access
+    - Service Layer Pattern for business logic
+    - Singleton Pattern for service beans
+    - DTO Pattern for data transfer between layers
+
+Q12: How does the frontend communicate with the backend?
+A: The frontend uses Axios to make HTTP REST API calls to the backend.
+    Each API call includes:
+    - HTTP method (GET, POST, PUT, DELETE)
+    - Endpoint URL
+    - Request body (for POST/PUT)
+    - Authorization header with JWT token
+    Response data is then used to update the React component state.
+
+Q13: Explain the database schema.
+A: Main tables include:
+    - users: Stores user information (id, username, email, password, name)
+    - tasks: Stores task details (id, title, description, priority, status,
+             due date, category id, user id)
+    - categories: Stores task categories (id, name, color, user id)
+    - tags: Stores tags (id, name, color, user id)
+    - task_tags: Junction table for many-to-many task-tag relationship
+    - subtasks: Stores subtasks (id, title, completed, task id)
+
+
+SECTION 4: SECURITY AND AUTHENTICATION
+===============================================================================
+
+Q14: How did you implement authentication?
+A: Authentication is implemented using JWT (JSON Web Tokens):
+    - User registers or logs in through the User Service
+    - Server validates credentials against database
+    - If valid, server generates a JWT token
+    - Token is sent to frontend and stored
+    - For subsequent requests, token is sent in Authorization header
+    - Backend validates token before processing requests
+
+Q15: What is JWT and why did you use it?
+A: JWT (JSON Web Token) is a compact, self-contained token for securely
+    transmitting information between parties. I used it because:
+    - Stateless authentication (no session storage needed)
+    - Scalable for microservices
+    - Contains all necessary user information
+    - Can be easily validated without database calls
+    - Industry standard for REST APIs
+
+Q16: How do you secure passwords?
+A: Passwords are secured using:
+    - BCrypt hashing algorithm in Spring Security
+    - Passwords are never stored in plain text
+    - One-way encryption (cannot be decrypted)
+    - Salt is automatically added to prevent rainbow table attacks
+
+Q17: What is the role of Spring Security in your project?
+A: Spring Security handles:
+    - Password encryption using BCrypt
+    - JWT token generation and validation
+    - Request authentication and authorization
+    - CORS configuration for frontend communication
+    - Protection against common security vulnerabilities
+
+
+SECTION 5: FEATURES AND FUNCTIONALITY
+===============================================================================
+
+Q18: What are the main features of your application?
+A: Main features include:
+    - User registration and login
+    - Create, read, update, delete tasks
+    - Multiple viewing options (Sticky Wall, Today, Upcoming, Calendar)
+    - Task categorization with color-coded categories
+    - Tagging system for better organization
+    - Subtasks for breaking down complex tasks
+    - Task priority levels (High, Medium, Low)
+    - Task status tracking (Pending, In Progress, Completed)
+    - Due date and time setting
+    - Calendar views (Day, Week, Month)
+
+Q19: Explain the Sticky Wall feature.
+A: Sticky Wall is a Kanban-style view where:
+    - Tasks appear as colorful sticky notes
+    - Each note shows task title and description
+    - Colors rotate automatically for visual variety
+    - Users can click any note to view details
+    - Provides a quick visual overview of all tasks
+    - Ideal for brainstorming and quick task capture
+
+Q20: How does the Calendar view work?
+A: The Calendar view has three modes:
+    - Day View: Shows hourly slots with tasks scheduled at specific times
+    - Week View: 7-column grid showing tasks across the week
+    - Month View: Traditional calendar with tasks on specific dates
+    Users can switch between views and navigate different time periods
+
+Q21: What is the difference between categories and tags?
+A: Categories are like folders or lists (e.g., Work, Personal, Shopping)
+    - Each task belongs to one category
+    - Used for high-level organization
+
+    Tags are labels for cross-category classification (e.g., Urgent, Review)
+    - One task can have multiple tags
+    - Used for filtering and additional context
+
+Q22: How do subtasks work?
+A: Subtasks allow breaking down complex tasks:
+    - Users can add multiple subtasks to any main task
+    - Each subtask has a title and completion status
+    - Subtasks can be checked off independently
+    - Helps track progress on multi-step tasks
+
+
+SECTION 6: API ENDPOINTS
+===============================================================================
+
+Q23: What are the main API endpoints in User Service?
+A: User Service endpoints:
+    - POST /api/auth/register - Register new user
+    - POST /api/auth/login - User login
+    - GET /api/auth/profile/{userId} - Get user profile
+
+Q24: What are the main API endpoints in Task Service?
+A: Task Service endpoints:
+    Tasks:
+    - POST /api/tasks - Create new task
+    - GET /api/tasks/user/{userId} - Get all user tasks
+    - PUT /api/tasks/{id} - Update task
+    - DELETE /api/tasks/{id} - Delete task
+    - PUT /api/tasks/{id}/toggle-complete - Toggle completion
+
+    Categories:
+    - POST /api/categories - Create category
+    - GET /api/categories/user/{userId} - Get user categories
+    - PUT /api/categories/{id} - Update category
+    - DELETE /api/categories/{id} - Delete category
+
+    Tags:
+    - POST /api/tags - Create tag
+    - GET /api/tags/user/{userId} - Get user tags
+    - PUT /api/tags/{id} - Update tag
+    - DELETE /api/tags/{id} - Delete tag
+
+Q25: How do you handle errors in API calls?
+A: Error handling includes:
+    - Try-catch blocks in service methods
+    - Proper HTTP status codes (400, 401, 404, 500)
+    - Error messages returned in response body
+    - Frontend displays user-friendly error messages
+    - Console logging for debugging
+
+
+SECTION 7: DATABASE AND JPA
+===============================================================================
+
+Q26: What is JPA and why did you use it?
+A: JPA (Java Persistence API) is a specification for object-relational
+    mapping in Java. I used it because:
+    - Eliminates need to write SQL queries manually
+    - Provides automatic CRUD operations
+    - Type-safe database operations
+    - Easy to maintain and update
+    - Works well with Spring Boot
+
+Q27: What are entity relationships in your database?
+A: Key relationships:
+    - User to Task: One-to-Many (one user has many tasks)
+    - Category to Task: One-to-Many (one category has many tasks)
+    - Task to Subtask: One-to-Many (one task has many subtasks)
+    - Task to Tag: Many-to-Many (tasks can have multiple tags,
+                   tags can be on multiple tasks)
+
+Q28: What is the purpose of the repository layer?
+A: The repository layer:
+    - Provides abstraction for database operations
+    - Extends JpaRepository for automatic CRUD methods
+    - Contains custom query methods
+    - Separates data access logic from business logic
+    - Makes code more testable and maintainable
+
+Q29: How does Hibernate work in your project?
+A: Hibernate is the JPA implementation that:
+    - Maps Java objects to database tables
+    - Automatically generates SQL queries
+    - Manages database connections
+    - Handles transaction management
+    - Creates tables based on entity definitions (ddl-auto=update)
+
+
+SECTION 8: FRONTEND IMPLEMENTATION
+===============================================================================
+
+Q30: Explain the component structure in React.
+A: Main components:
+    - App.js: Root component with routing
+    - Welcome.js: Landing page
+    - Login.js: User login form
+    - Register.js: User registration form
+    - Dashboard.js: Main container with sidebar and views
+    - Sidebar.js: Navigation menu
+    - StickyWall.js: Kanban view
+    - TodayView.js: Today's tasks
+    - UpcomingView.js: Upcoming tasks
+    - CalendarView.js: Calendar views
+    - TaskDetailSidebar.js: Task editing panel
+
+Q31: How do you manage state in React?
+A: State management approaches:
+    - Component state using useState for local data
+    - Context API for global state (authentication)
+    - Props for passing data between components
+    - Service layer for API calls and data fetching
+
+Q32: What is React Router and how did you use it?
+A: React Router handles navigation:
+    - Define routes in App.js
+    - Map URLs to components
+    - PrivateRoute component for protected routes
+    - Navigate programmatically after login
+    - Enables single-page application behavior
+
+Q33: How does authentication work in the frontend?
+A: Frontend authentication flow:
+    - User submits login form
+    - authService.login() sends request to backend
+    - If successful, token and user data are stored
+    - AuthContext provides user state globally
+    - PrivateRoute checks authentication before showing protected pages
+    - Token is attached to all API requests
+
+Q34: Explain the service layer in frontend.
+A: Frontend services handle API communication:
+    - authService.js: Authentication operations
+    - taskService.js: Task CRUD operations
+    - categoryService.js: Category management
+    - tagService.js: Tag management
+    Each service uses Axios to make HTTP requests
+
+
+SECTION 9: CHALLENGES AND SOLUTIONS
+===============================================================================
+
+Q35: What challenges did you face during development?
+A: Main challenges:
+    - Implementing JWT authentication across microservices
+    - Managing state between multiple React components
+    - Handling CORS issues between frontend and backend
+    - Designing responsive UI for different screen sizes
+    - Implementing complex calendar view logic
+
+Q36: How did you handle CORS issues?
+A: CORS configuration in Spring Boot:
+    - Added @CrossOrigin annotation on controllers
+    - Configured allowed origins, methods, and headers
+    - Allowed credentials for cookie/token handling
+    - Set up CORS configuration in Security Config
+
+Q37: How did you test your application?
+A: Testing approaches:
+    - Manual testing using browser
+    - API testing using curl commands
+    - Created test script (TEST_APP.sh) for automated API testing
+    - Tested different user scenarios
+    - Verified all CRUD operations
+    - Tested authentication flow
+
+Q38: How do you handle data consistency?
+A: Data consistency measures:
+    - Database transactions for multi-table operations
+    - Foreign key constraints in database
+    - Validation in both frontend and backend
+    - Error handling and rollback on failures
+    - Synchronized state updates in frontend
+
+
+SECTION 10: DEPLOYMENT AND TOOLS
+===============================================================================
+
+Q39: What tools did you use for development?
+A: Development tools:
+    - IntelliJ IDEA / VS Code for coding
+    - MySQL Workbench for database management
+    - Postman / curl for API testing
+    - Git for version control
+    - Maven for build management
+    - npm for frontend package management
+    - Chrome DevTools for debugging
+
+Q40: How would you deploy this application?
+A: Deployment options:
+    - Docker containers for each microservice
+    - Cloud platforms like AWS, Heroku, or Azure
+    - Use docker-compose for local deployment
+    - Separate containers for frontend, backend services, and database
+    - Configure environment variables for production
+    - Use reverse proxy like Nginx
+
+Q41: What is the purpose of application.properties?
+A: application.properties configures:
+    - Database connection details
+    - Server port numbers
+    - JPA/Hibernate settings
+    - JWT secret and expiration
+    - Logging levels
+    - Spring Boot application name
+
+Q42: How do you start the application?
+A: Two ways to start:
+    Manual:
+    - Start MySQL database
+    - Run user-service: mvn spring-boot:run
+    - Run task-service: mvn spring-boot:run
+    - Run frontend: npm start
+
+    Automated:
+    - Run START_APP.sh script
+    - Script starts all services automatically
+    - Creates test user and sample data
+
+
+SECTION 11: BEST PRACTICES AND CODE QUALITY
+===============================================================================
+
+Q43: What coding best practices did you follow?
+A: Best practices implemented:
+    - Separation of concerns (controller, service, repository)
+    - RESTful API design
+    - Meaningful variable and method names
+    - Code comments where necessary
+    - Consistent code formatting
+    - Error handling and validation
+    - Security best practices
+
+Q44: How did you ensure code maintainability?
+A: Maintainability measures:
+    - Modular code structure
+    - Single Responsibility Principle
+    - Reusable components in React
+    - Service layer for business logic
+    - Clear project structure
+    - Documentation in README
+
+Q45: What is dependency injection and where did you use it?
+A: Dependency Injection in Spring Boot:
+    - Automatic injection of service and repository beans
+    - Used @Autowired annotation
+    - Promotes loose coupling
+    - Makes testing easier
+    - Spring container manages object lifecycle
+
+
+SECTION 12: FUTURE ENHANCEMENTS
+===============================================================================
+
+Q46: What improvements would you make in the future?
+A: Potential improvements:
+    - Email notifications for upcoming deadlines
+    - Task sharing between users
+    - Recurring tasks feature
+    - Task prioritization with drag-and-drop
+    - Mobile responsive design improvements
+    - Dark mode theme
+    - File attachments to tasks
+    - Task comments and collaboration
+    - Export tasks to PDF or CSV
+    - Integration with calendar apps
+
+Q47: How would you scale this application?
+A: Scaling strategies:
+    - Deploy on cloud with auto-scaling
+    - Use load balancers for multiple instances
+    - Implement caching (Redis) for frequently accessed data
+    - Database replication for read operations
+    - CDN for frontend assets
+    - Optimize database queries and indexing
+
+Q48: What security improvements could be added?
+A: Security enhancements:
+    - Two-factor authentication
+    - Password strength requirements
+    - Account lockout after failed attempts
+    - Email verification on registration
+    - HTTPS in production
+    - Rate limiting on API endpoints
+    - Security headers
+    - Regular security audits
+
+
+SECTION 13: LEARNING OUTCOMES
+===============================================================================
+
+Q49: What did you learn from this project?
+A: Key learnings:
+    - Microservices architecture design
+    - JWT-based authentication
+    - React state management
+    - RESTful API development
+    - Database design and relationships
+    - Frontend-backend integration
+    - Git version control
+    - Problem-solving and debugging
+
+Q50: How does this project demonstrate your skills?
+A: Skills demonstrated:
+    - Full-stack development (frontend and backend)
+    - Database design and management
+    - API development and integration
+    - Security implementation
+    - Modern framework usage (Spring Boot, React)
+    - Project planning and execution
+    - Code organization and best practices
+    - Problem-solving abilities
+
+
+SECTION 14: TECHNICAL DETAILS
+===============================================================================
+
+Q51: What is the difference between @RestController and @Controller?
+A: @RestController combines @Controller and @ResponseBody
+    - Automatically serializes return value to JSON
+    - Used for REST APIs
+    - No need to annotate each method with @ResponseBody
+
+Q52: What is the purpose of @Entity annotation?
+A: @Entity marks a class as a JPA entity
+    - Maps the class to a database table
+    - Enables persistence operations
+    - Works with Hibernate for ORM
+
+Q53: Explain the role of useEffect in React.
+A: useEffect handles side effects:
+    - Fetching data from APIs
+    - Setting up subscriptions
+    - Running code after component renders
+    - Cleanup operations
+    - In this project, used for loading tasks on component mount
+
+Q54: What is the purpose of Context API?
+A: Context API provides global state:
+    - Avoids prop drilling
+    - Shares data across component tree
+    - Used for authentication state (user info, token)
+    - Makes state accessible to any component
+
+Q55: How does React Router's PrivateRoute work?
+A: PrivateRoute protects authenticated routes:
+    - Checks if user is logged in
+    - If logged in, shows requested component
+    - If not logged in, redirects to login page
+    - Prevents unauthorized access to protected pages
+
+
+SECTION 15: PROJECT MANAGEMENT
+===============================================================================
+
+Q56: How did you manage version control?
+A: Git version control:
+    - Created repository on GitLab
+    - Used meaningful commit messages
+    - Created feature branch (clean-code)
+    - Regular commits for each feature
+    - Push to remote repository
+
+Q57: How long did it take to complete this project?
+A: Project timeline includes:
+    - Planning and design
+    - Backend development
+    - Frontend development
+    - Integration and testing
+    - Documentation
+    - Bug fixes and improvements
+
+Q58: If you had more time, what would you add?
+A: Additional features:
+    - Mobile app version
+    - Real-time notifications using WebSockets
+    - Advanced analytics and reports
+    - Team collaboration features
+    - Integration with third-party services
+    - Offline mode with local storage
+    - Better search and filtering options
+
+
+===============================================================================
+                            END OF Q&A DOCUMENT
+===============================================================================
+
+NOTE FOR VIVA PREPARATION:
+- Understand the flow of data from frontend to backend
+- Be ready to explain code snippets
+- Know your database schema thoroughly
+- Practice explaining technical concepts in simple terms
+- Be honest about what you know and what you would improve
+- Relate answers to real-world applications
+
+GOOD LUCK WITH YOUR VIVA!

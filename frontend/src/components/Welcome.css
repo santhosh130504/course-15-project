@@ -1,0 +1,236 @@
+.welcome-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+  padding: 20px;
+}
+
+.welcome-content {
+  display: flex;
+  max-width: 1200px;
+  width: 100%;
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-left {
+  flex: 1;
+  background: #1a1a1a;
+  padding: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-section {
+  position: relative;
+  width: 100%;
+  height: 500px;
+}
+
+.brand-title {
+  color: white;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  position: absolute;
+  top: 40px;
+  left: 0;
+  z-index: 10;
+}
+
+.brand-shapes {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+}
+
+/* Leaf shapes */
+.leaf-1 {
+  width: 80px;
+  height: 120px;
+  background: linear-gradient(135deg, #FFB366 0%, #CC8F52 100%);
+  border-radius: 0 50% 50% 50%;
+  transform: rotate(45deg);
+  top: 100px;
+  left: 120px;
+}
+
+.leaf-2 {
+  width: 100px;
+  height: 150px;
+  background: linear-gradient(135deg, #FFD93D 0%, #D4AF37 100%);
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(-15deg);
+  top: 50px;
+  right: 60px;
+}
+
+/* Pear shape */
+.pear-shape {
+  width: 140px;
+  height: 160px;
+  background: linear-gradient(180deg, #FFE14D 0%, #E6C84A 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  bottom: 80px;
+  left: 40px;
+}
+
+/* Orange circles */
+.circle-1 {
+  width: 120px;
+  height: 120px;
+  background: #FF6B4A;
+  top: 180px;
+  right: 100px;
+}
+
+.circle-2 {
+  width: 90px;
+  height: 90px;
+  background: transparent;
+  border: 3px solid white;
+  top: 160px;
+  left: 100px;
+}
+
+/* Lines and dots */
+.line-1 {
+  width: 2px;
+  height: 80px;
+  background: white;
+  border-radius: 2px;
+  top: 280px;
+  right: 80px;
+  transform: rotate(25deg);
+}
+
+.line-2 {
+  width: 60px;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+  bottom: 200px;
+  right: 120px;
+  transform: rotate(-15deg);
+}
+
+.dot-1 {
+  width: 12px;
+  height: 12px;
+  background: white;
+  bottom: 240px;
+  left: 180px;
+}
+
+.dot-2 {
+  width: 8px;
+  height: 8px;
+  background: white;
+  top: 140px;
+  left: 220px;
+}
+
+.dot-3 {
+  width: 10px;
+  height: 10px;
+  background: white;
+  bottom: 160px;
+  right: 140px;
+}
+
+.welcome-right {
+  flex: 1;
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.welcome-heading {
+  font-size: 42px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 20px 0;
+}
+
+.welcome-description {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #666;
+  margin: 0 0 40px 0;
+}
+
+.get-started-btn {
+  background: #FFD93D;
+  color: #1a1a1a;
+  border: none;
+  padding: 16px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.get-started-btn:hover {
+  background: #F0C929;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 217, 61, 0.4);
+}
+
+.signin-link {
+  font-size: 14px;
+  color: #666;
+  text-align: center;
+}
+
+.signin-link span {
+  color: #1a1a1a;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.signin-link span:hover {
+  color: #FFD93D;
+}
+
+@media (max-width: 768px) {
+  .welcome-content {
+    flex-direction: column;
+  }
+
+  .welcome-left {
+    padding: 40px;
+  }
+
+  .brand-section {
+    height: 300px;
+  }
+
+  .brand-title {
+    font-size: 36px;
+  }
+
+  .welcome-right {
+    padding: 40px;
+  }
+
+  .welcome-heading {
+    font-size: 32px;
+  }
+}

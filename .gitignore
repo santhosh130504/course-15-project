@@ -1,0 +1,56 @@
+# Documentation files
+*.md
+README.md
+PROGRESS.md
+STATUS.md
+DATABASE_SETUP.md
+PROJECT_SUBMISSION.md
+
+# Architecture diagrams and images
+*.drawio
+*.png
+*.jpg
+*.jpeg
+
+# Mac system files
+.DS_Store
+**/.DS_Store
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# Build files
+**/target/
+**/build/
+**/dist/
+
+# Node modules
+**/node_modules/
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.local
+
+# Backup folders
+*_backup/
+*_local_backup/
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# Maven
+**/mvnw
+**/mvnw.cmd
+**/.mvn/
+
+# Test coverage
+**/coverage/

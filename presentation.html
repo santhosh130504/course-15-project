@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do Tracker - Project Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+
+        .slide {
+            width: 1280px;
+            height: 720px;
+            margin: 30px auto;
+            background: white;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+        }
+
+        /* Blue and Yellow Theme */
+        .accent-blue {
+            background: #1E40AF;
+        }
+
+        .accent-yellow {
+            background: #FDB924;
+        }
+
+        .diagonal-accent {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: #FDB924;
+            transform: rotate(-30deg);
+            z-index: 0;
+        }
+
+        .slide-header {
+            position: relative;
+            background: #1E40AF;
+            color: white;
+            padding: 30px 60px;
+            z-index: 1;
+        }
+
+        .slide-header h2 {
+            font-size: 36px;
+            font-weight: 600;
+        }
+
+        .slide-content {
+            padding: 50px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide-footer {
+            position: absolute;
+            bottom: 30px;
+            right: 60px;
+            color: #94A3B8;
+            font-size: 16px;
+            z-index: 2;
+        }
+
+        /* Title Slide */
+        .title-slide {
+            background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+
+        .title-slide .diagonal-accent {
+            right: -250px;
+            top: -250px;
+        }
+
+        .title-content {
+            flex: 1;
+            padding: 80px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .title-slide h1 {
+            font-size: 68px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .title-slide h2 {
+            font-size: 32px;
+            margin-bottom: 50px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .title-slide .meta {
+            font-size: 20px;
+            line-height: 1.8;
+        }
+
+        .batch-badge {
+            display: inline-block;
+            background: #FDB924;
+            color: #1E40AF;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 24px;
+            margin-top: 30px;
+        }
+
+        /* Team Slide */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 40px 30px;
+            background: #F1F5F9;
+            border-radius: 12px;
+            border-left: 6px solid #FDB924;
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .team-member .avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            font-weight: bold;
+            overflow: hidden;
+            border: 4px solid #FDB924;
+        }
+
+        .team-member .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-member h3 {
+            font-size: 24px;
+            color: #1E40AF;
+            margin-bottom: 10px;
+        }
+
+        .team-member p {
+            color: #64748B;
+            font-size: 16px;
+        }
+
+        /* Content Sections */
+        h3 {
+            font-size: 28px;
+            color: #1E40AF;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            background: #F1F5F9;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #FDB924;
+        }
+
+        .feature-item h4 {
+            color: #1E40AF;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            color: #475569;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Tech Stack */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tech-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid #E2E8F0;
+            transition: all 0.3s;
+        }
+
+        .tech-item:hover {
+            border-color: #FDB924;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .tech-logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tech-logo img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .tech-item h4 {
+            color: #1E40AF;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .tech-item p {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        /* Architecture Diagram */
+        .architecture-container {
+            margin-top: 40px;
+        }
+
+        .architecture-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 40px 0;
+        }
+
+        .arch-box {
+            background: white;
+            border: 3px solid #1E40AF;
+            border-radius: 12px;
+            padding: 25px 30px;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .arch-box h4 {
+            color: #1E40AF;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .arch-box p {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        .arrow {
+            font-size: 40px;
+            color: #FDB924;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .arrow-bidirectional {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 28px;
+            color: #FDB924;
+        }
+
+        .flow-section {
+            margin: 30px 0;
+        }
+
+        .flow-step {
+            background: #F1F5F9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #1E40AF;
+        }
+
+        .flow-step h4 {
+            color: #1E40AF;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .flow-step p {
+            color: #475569;
+            font-size: 15px;
+        }
+
+        /* List Styling */
+        ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        ul li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            font-size: 18px;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #FDB924;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .thank-you-slide {
+            background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .thank-you-slide .diagonal-accent {
+            left: -250px;
+            bottom: -250px;
+        }
+
+        .thank-you-slide h1 {
+            font-size: 72px;
+            margin-bottom: 30px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .thank-you-slide p {
+            font-size: 28px;
+            z-index: 2;
+            position: relative;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .slide {
+                margin: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1: Title -->
+    <div class="slide" style="background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 0;">
+        <!-- Left side - Content -->
+        <div style="flex: 1; padding: 80px; z-index: 2; position: relative; color: white;">
+            <h1 style="font-size: 72px; margin-bottom: 20px; font-weight: 700; color: white;">📝 To-Do Tracker</h1>
+            <h2 style="font-size: 36px; margin-bottom: 40px; font-weight: 300; opacity: 0.95; color: white;">Task Management System</h2>
+            <div style="background: #FDB924; color: #1E40AF; padding: 15px 35px; border-radius: 30px; font-weight: 600; font-size: 26px; display: inline-block; margin-bottom: 30px;">
+                Batch: SE344S34
+            </div>
+            <p style="font-size: 22px; line-height: 1.6; opacity: 0.9; color: white;">
+                NIIT - Software Engineering Program<br>
+                Final Project Presentation
+            </p>
+        </div>
+        <!-- Right side - Landing page preview -->
+        <div style="flex: 1; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; padding: 40px;">
+            <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.4); max-width: 500px; width: 100%;">
+                <img src="landing-page.png" alt="To-Do Tracker Landing Page" style="width: 100%; height: auto; display: block;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Team -->
+    <div class="slide" style="background: linear-gradient(to bottom, #f8fafc 0%, #ffffff 100%);">
+        <div class="slide-header" style="background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);">
+            <h2 style="color: white;">👥 Project Team</h2>
+        </div>
+        <div class="slide-content">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h3 style="font-size: 28px; color: #1E40AF; margin-bottom: 15px;">Meet Our Team</h3>
+                <p style="font-size: 18px; color: #64748b;">Batch: SE344S34 | NIIT Software Engineering Program</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 1100px; margin: 0 auto;">
+                <!-- Team Member 1 -->
+                <div style="background: white; border-radius: 16px; padding: 40px 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: transform 0.3s; border: 2px solid #e2e8f0;">
+                    <div style="width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 25px; border: 5px solid #FDB924; box-shadow: 0 8px 20px rgba(30, 64, 175, 0.3); overflow: hidden;">
+                        <img src="ravi.jpg" alt="Ravi" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </div>
+                    <h3 style="font-size: 26px; color: #1E40AF; margin-bottom: 10px; font-weight: 600;">Ravi</h3>
+                    <p style="color: #64748b; font-size: 16px; font-weight: 500; background: #f1f5f9; padding: 8px 16px; border-radius: 20px; display: inline-block;">Director</p>
+                    <p style="color: #475569; font-size: 14px; margin-top: 10px;">Digital Angle Group</p>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div style="background: white; border-radius: 16px; padding: 40px 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: transform 0.3s; border: 2px solid #e2e8f0;">
+                    <div style="width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 25px; border: 5px solid #FDB924; box-shadow: 0 8px 20px rgba(30, 64, 175, 0.3); overflow: hidden;">
+                        <img src="santosh.jpg" alt="Santosh" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </div>
+                    <h3 style="font-size: 26px; color: #1E40AF; margin-bottom: 10px; font-weight: 600;">Santosh</h3>
+                    <p style="color: #64748b; font-size: 16px; font-weight: 500; background: #f1f5f9; padding: 8px 16px; border-radius: 20px; display: inline-block;">Student</p>
+                    <p style="color: #475569; font-size: 14px; margin-top: 10px;">NIIT SE344S34</p>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div style="background: white; border-radius: 16px; padding: 40px 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: transform 0.3s; border: 2px solid #e2e8f0;">
+                    <div style="width: 140px; height: 140px; background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%); border-radius: 50%; margin: 0 auto 25px; display: flex; align-items: center; justify-content: center; font-size: 48px; color: white; font-weight: bold; border: 5px solid #FDB924; box-shadow: 0 8px 20px rgba(30, 64, 175, 0.3);">
+                        P
+                    </div>
+                    <h3 style="font-size: 26px; color: #1E40AF; margin-bottom: 10px; font-weight: 600;">Pragdesh</h3>
+                    <p style="color: #64748b; font-size: 16px; font-weight: 500; background: #f1f5f9; padding: 8px 16px; border-radius: 20px; display: inline-block;">Student</p>
+                    <p style="color: #475569; font-size: 14px; margin-top: 10px;">NIIT SE344S34</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Slide 2</div>
+    </div>
+
+    <!-- Slide 3: Introduction -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>📖 Introduction</h2>
+        </div>
+        <div class="slide-content">
+            <p style="font-size: 22px; color: #1e293b; line-height: 1.8; margin-bottom: 40px; text-align: center; font-weight: 500;">
+                To-Do Tracker is a simple web application for daily task management.
+                Users can create, organize, and track their tasks with different priority levels and due dates.
+                The application includes features like task boards, calendar view, archive functionality, and premium subscription for unlimited tasks.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 30px;">
+                <div style="background: #f8fafc; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 3px solid #e2e8f0;">
+                    <div style="width: 100%; height: 320px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: white;">
+                        <img src="landing-page.png" alt="Landing Page" style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                    <div style="padding: 15px; text-align: center; background: white;">
+                        <h4 style="color: #1E40AF; font-size: 16px; margin: 0; font-weight: 600;">Landing Page</h4>
+                    </div>
+                </div>
+                <div style="background: #f8fafc; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 3px solid #e2e8f0;">
+                    <div style="width: 100%; height: 320px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: white;">
+                        <img src="login-page.png" alt="Login Page" style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                    <div style="padding: 15px; text-align: center; background: white;">
+                        <h4 style="color: #1E40AF; font-size: 16px; margin: 0; font-weight: 600;">Login Page</h4>
+                    </div>
+                </div>
+                <div style="background: #f8fafc; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 3px solid #e2e8f0;">
+                    <div style="width: 100%; height: 320px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: white;">
+                        <img src="dashboard-page.png" alt="Dashboard" style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+                    <div style="padding: 15px; text-align: center; background: white;">
+                        <h4 style="color: #1E40AF; font-size: 16px; margin: 0; font-weight: 600;">Dashboard View</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Slide 3</div>
+    </div>
+
+    <!-- Slide 4: Project Overview -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>📌 Project Overview</h2>
+        </div>
+        <div class="slide-content">
+            <h3>What is To-Do Tracker?</h3>
+            <p style="font-size: 20px; color: #475569; line-height: 1.8; margin-bottom: 30px;">
+                A simple web-based task management application for organizing daily tasks with priority levels, due dates, and multiple viewing options.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>📋 Task Board</h4>
+                    <p>Organize tasks in columns by status (New, In Progress, Completed)</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📅 Calendar View</h4>
+                    <p>View tasks by date with monthly calendar layout</p>
+                </div>
+                <div class="feature-item">
+                    <h4>💼 Premium Subscription</h4>
+                    <p>Free users: 5 tasks limit. Premium: unlimited tasks (₹500/month)</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🎯 Task Management</h4>
+                    <p>Create, edit, and archive tasks with priority levels and due dates</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Slide 4</div>
+    </div>
+
+    <!-- Slide 5: Technology Stack -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>🛠️ Technology Stack</h2>
+        </div>
+        <div class="slide-content">
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-logo">
+                        <img src="logo-html.png" alt="HTML">
+                    </div>
+                    <h4>HTML</h4>
+                    <p>Markup Language</p>
+                </div>
+
+                <div class="tech-item">
+                    <div class="tech-logo">
+                        <img src="logo-css.png" alt="CSS">
+                    </div>
+                    <h4>CSS</h4>
+                    <p>Styling</p>
+                </div>
+
+                <div class="tech-item">
+                    <div class="tech-logo">
+                        <img src="logo-react.png" alt="React.js">
+                    </div>
+                    <h4>React.js</h4>
+                    <p>Frontend UI</p>
+                </div>
+
+                <div class="tech-item">
+                    <div class="tech-logo">
+                        <img src="logo-spring.svg" alt="Spring Boot">
+                    </div>
+                    <h4>Spring Boot</h4>
+                    <p>Backend Framework</p>
+                </div>
+
+                <div class="tech-item">
+                    <div class="tech-logo">
+                        <img src="logo-mysql.png" alt="MySQL">
+                    </div>
+                    <h4>MySQL</h4>
+                    <p>Relational Database</p>
+                </div>
+
+                <div class="tech-item">
+                    <div class="tech-logo">
+                        <img src="logo-jwt.jpeg" alt="JWT">
+                    </div>
+                    <h4>JWT</h4>
+                    <p>Authentication</p>
+                </div>
+
+                <div class="tech-item">
+                    <div class="tech-logo">
+                        <img src="https://git-scm.com/images/logos/downloads/Git-Icon-1788C.png" alt="Git" style="width: 80px; height: 80px;">
+                    </div>
+                    <h4>Git</h4>
+                    <p>Version Control</p>
+                </div>
+
+                <div class="tech-item">
+                    <div class="tech-logo">
+                        <img src="logo-maven.png" alt="Maven">
+                    </div>
+                    <h4>Maven</h4>
+                    <p>Build Tool</p>
+                </div>
+
+                <div class="tech-item">
+                    <div class="tech-logo">
+                        <img src="logo-rest.png" alt="REST API">
+                    </div>
+                    <h4>REST API</h4>
+                    <p>Communication</p>
+                </div>
+
+                <div class="tech-item">
+                    <div class="tech-logo">
+                        <img src="logo-razorpay.svg" alt="Razorpay">
+                    </div>
+                    <h4>Razorpay</h4>
+                    <p>Payment Gateway</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Slide 5</div>
+    </div>
+
+    <!-- Slide 6: Architecture -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>🏗️ System Architecture</h2>
+        </div>
+        <div class="slide-content" style="padding: 20px 50px;">
+            <h3 style="text-align: center; color: #1E40AF; margin-bottom: 20px; font-size: 22px;">Application Architecture & Connectivity</h3>
+
+            <div style="display: flex; gap: 40px; align-items: flex-start;">
+                <!-- Left: Vertical Architecture Diagram -->
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0;">
+
+                    <!-- Client Layer -->
+                    <div style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white; border-radius: 10px; padding: 15px 35px; text-align: center; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3); width: 100%;">
+                        <div style="font-size: 28px; margin-bottom: 5px;">💻</div>
+                        <h4 style="font-size: 18px; margin: 0 0 4px 0; font-weight: 600;">Client</h4>
+                        <p style="margin: 0; font-size: 12px; opacity: 0.9;">React.js • Port: 3000</p>
+                    </div>
+
+                    <!-- Arrow Down -->
+                    <div style="text-align: center; padding: 8px 0;">
+                        <div style="font-size: 28px; color: #FDB924; line-height: 1;">↓</div>
+                        <div style="background: #FDB924; color: #1E40AF; padding: 4px 12px; border-radius: 12px; font-weight: 600; font-size: 11px; margin-top: 4px; display: inline-block;">
+                            REST API
+                        </div>
+                    </div>
+
+                    <!-- Backend Services Layer -->
+                    <div style="background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%); color: white; border-radius: 10px; padding: 15px 35px; text-align: center; box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3); width: 100%;">
+                        <div style="font-size: 28px; margin-bottom: 5px;">⚙️</div>
+                        <h4 style="font-size: 18px; margin: 0 0 4px 0; font-weight: 600;">Backend</h4>
+                        <p style="margin: 0; font-size: 12px; opacity: 0.9;">Spring Boot • 8081, 8082</p>
+                    </div>
+
+                    <!-- Arrow Down -->
+                    <div style="text-align: center; padding: 8px 0;">
+                        <div style="font-size: 28px; color: #FDB924; line-height: 1;">↓</div>
+                        <div style="background: #FDB924; color: #1E40AF; padding: 4px 12px; border-radius: 12px; font-weight: 600; font-size: 11px; margin-top: 4px; display: inline-block;">
+                            SQL
+                        </div>
+                    </div>
+
+                    <!-- Database Layer -->
+                    <div style="background: linear-gradient(135deg, #059669 0%, #10b981 100%); color: white; border-radius: 10px; padding: 15px 35px; text-align: center; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3); width: 100%;">
+                        <div style="font-size: 28px; margin-bottom: 5px;">🗄️</div>
+                        <h4 style="font-size: 18px; margin: 0 0 4px 0; font-weight: 600;">Database</h4>
+                        <p style="margin: 0; font-size: 12px; opacity: 0.9;">MySQL • Port: 3306</p>
+                    </div>
+                </div>
+
+                <!-- Right: Key Points -->
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 15px;">
+                    <div style="padding: 16px 20px; background: #F1F5F9; border-radius: 10px; border-left: 4px solid #6366f1;">
+                        <h4 style="color: #1E40AF; margin-bottom: 10px; font-size: 16px; font-weight: 600;">🔑 Connectivity Flow</h4>
+                        <ul style="margin: 0; padding-left: 0; list-style: none;">
+                            <li style="margin: 7px 0; font-size: 13px; color: #475569; padding-left: 20px; position: relative;">
+                                <span style="position: absolute; left: 0; color: #FDB924; font-weight: bold;">1.</span>
+                                Client sends HTTP requests
+                            </li>
+                            <li style="margin: 7px 0; font-size: 13px; color: #475569; padding-left: 20px; position: relative;">
+                                <span style="position: absolute; left: 0; color: #FDB924; font-weight: bold;">2.</span>
+                                Backend queries MySQL
+                            </li>
+                            <li style="margin: 7px 0; font-size: 13px; color: #475569; padding-left: 20px; position: relative;">
+                                <span style="position: absolute; left: 0; color: #FDB924; font-weight: bold;">3.</span>
+                                Database returns data
+                            </li>
+                            <li style="margin: 7px 0; font-size: 13px; color: #475569; padding-left: 20px; position: relative;">
+                                <span style="position: absolute; left: 0; color: #FDB924; font-weight: bold;">4.</span>
+                                Backend sends JSON response
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div style="padding: 16px 20px; background: linear-gradient(to right, #FDB924, #f59e0b); border-radius: 10px; color: #1E40AF;">
+                        <h4 style="margin-bottom: 10px; font-size: 16px; font-weight: 600;">⚡ Technologies</h4>
+                        <ul style="margin: 0; padding-left: 0; list-style: none;">
+                            <li style="margin: 6px 0; font-size: 13px; font-weight: 500;">✓ React.js (UI Framework)</li>
+                            <li style="margin: 6px 0; font-size: 13px; font-weight: 500;">✓ Spring Boot (Backend)</li>
+                            <li style="margin: 6px 0; font-size: 13px; font-weight: 500;">✓ MySQL (Database)</li>
+                            <li style="margin: 6px 0; font-size: 13px; font-weight: 500;">✓ REST API (Communication)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Slide 6</div>
+    </div>
+
+    <!-- Slide 7: User Flow -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>👤 User Experience Flow</h2>
+        </div>
+        <div class="slide-content">
+            <div class="flow-section">
+                <div class="flow-step">
+                    <h4>Step 1: Authentication</h4>
+                    <p>User registers or logs in to access the application</p>
+                </div>
+
+                <div class="flow-step">
+                    <h4>Step 2: Task Management</h4>
+                    <p>User creates, edits, and organizes tasks with priority levels and due dates</p>
+                </div>
+
+                <div class="flow-step">
+                    <h4>Step 3: View Selection</h4>
+                    <p>User selects preferred view (Calendar/Sticky Wall) to visualize and manage tasks</p>
+                </div>
+
+                <div class="flow-step">
+                    <h4>Step 4: Subscription (Optional)</h4>
+                    <p>Free user reaches 5 tasks limit and can upgrade to Premium for unlimited tasks</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Slide 7</div>
+    </div>
+
+    <!-- Slide 8: Project Views & Demonstration -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>🖥️ Application Features</h2>
+        </div>
+        <div class="slide-content">
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>📋 Board View</h4>
+                    <p>Task board with three columns: NEW, IN PROGRESS, and COMPLETED. View all tasks organized by their current status.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📅 Calendar View</h4>
+                    <p>Monthly calendar showing tasks by due date. Helps users track upcoming deadlines.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📝 Sticky Wall</h4>
+                    <p>Alternative view displaying tasks in a sticky note style format for quick overview.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📦 Archive</h4>
+                    <p>View completed and archived tasks separately from active tasks for better organization.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; padding: 25px; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); border-radius: 12px; border-left: 6px solid #FDB924;">
+                <h4 style="color: #1E40AF; margin-bottom: 15px; font-size: 20px;">🎯 Core Functionality</h4>
+                <ul style="margin-top: 0;">
+                    <li>Create tasks with title, description, priority, and due date</li>
+                    <li>Update task status (New, In Progress, Completed)</li>
+                    <li>Search and filter tasks by various criteria</li>
+                    <li>User authentication with login and registration</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-footer">Slide 8</div>
+    </div>
+
+    <!-- Slide 9: Future Enhancements -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>🚀 Future Enhancements</h2>
+        </div>
+        <div class="slide-content">
+            <h3>Potential Features for Future Development</h3>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>🖱️ Drag & Drop</h4>
+                    <p>Enable drag-and-drop functionality for moving tasks between status columns directly on the board.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>👥 Team Collaboration</h4>
+                    <p>Allow multiple users to share tasks and collaborate on projects with comments.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🔔 Email Notifications</h4>
+                    <p>Send email reminders for upcoming task deadlines and task assignments.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📊 Reports</h4>
+                    <p>Generate reports showing task completion statistics and productivity metrics.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📱 Mobile App</h4>
+                    <p>Develop native mobile applications for iOS and Android devices.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🔗 Integrations</h4>
+                    <p>Connect with external calendar services like Google Calendar for better task synchronization.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Slide 9</div>
+    </div>
+
+    <!-- Slide 10: Questions -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>❓ Questions</h2>
+        </div>
+        <div class="slide-content" style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 500px;">
+            <div style="text-align: center;">
+                <div style="font-size: 120px; margin-bottom: 30px;">🤔</div>
+                <h3 style="font-size: 42px; color: #1E40AF; margin-bottom: 30px;">Questions & Answers</h3>
+                <p style="font-size: 24px; color: #64748b; line-height: 1.8;">
+                    We're happy to answer any questions<br>
+                    about our project and implementation
+                </p>
+            </div>
+        </div>
+        <div class="slide-footer">Slide 10</div>
+    </div>
+
+    <!-- Slide 11: Thank You -->
+    <div class="slide thank-you-slide">
+        <div class="diagonal-accent"></div>
+        <h1>Thank You!</h1>
+        <p style="margin-bottom: 40px; font-size: 28px; font-weight: 300;">For Your Attention</p>
+        <div style="font-size: 22px; opacity: 0.95; z-index: 2; position: relative;">
+            <p style="margin: 15px 0;">Team: Ravi, Santosh, Pragdesh</p>
+            <p style="margin: 15px 0;">Batch: SE344S34</p>
+            <p style="margin-top: 30px;">NIIT - Software Engineering Program</p>
+        </div>
+    </div>
+
+</body>
+</html>

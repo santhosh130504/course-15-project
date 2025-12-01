@@ -1,0 +1,32 @@
+body {
+  background-color: #f7f9fc;
+  font-family: "Poppins", sans-serif;
+}
+
+.card {
+  transition: transform 0.2s ease-in;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-input {
+  max-width: 250px;
+}
+
+.btn {
+  border-radius: 25px;
+}
+
+.footer {
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
